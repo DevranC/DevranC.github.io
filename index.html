@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Devran Cinar – Engineering Portfolio</title>
+<meta name="description" content="Engineering portfolio of Devran Cinar, B.Eng. Mechatronics student at THWS Schweinfurt: mechanical design, robotics, electronics and software.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <p class="name">Devran Cinar</p>
+    <nav>
+      <a href="#work">Work</a>
+      <a href="#design">Design</a>
+      <a href="#earlier">Earlier projects</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+
+<section class="intro wrap">
+  <p class="meta">Devran Cinar · Mechatronics (B.Eng.), THWS Schweinfurt</p>
+  <h1>Engineering portfolio</h1>
+  <p>I study Mechatronics (B.Eng., English-taught) at THWS Schweinfurt. I did a six-month internship at Fraunhofer IPA in Stuttgart, work on hardware projects at the university and tutor 3D-CAD. This page collects the projects I can show: robot programming and robot hardware, machined and 3D-printed parts, electronics and measurement, PLC work and machine design.</p>
+  <p>I am currently looking for a <strong>Bachelor's thesis</strong>.</p>
+  <p class="links">
+    <a href="mailto:devrancinarr@icloud.com">devrancinarr@icloud.com</a>
+    <a href="https://www.linkedin.com/in/devran-%C3%A7%C4%B1nar-63b2111b2">LinkedIn</a>
+    <a href="https://github.com/DevranC">GitHub</a>
+  </p>
+</section>
+
+<!-- ============ MAIN WORK ============ -->
+<section id="work" class="wrap">
+  <h2 class="section">Work</h2>
+
+  <!-- Fraunhofer -->
+  <article class="project">
+    <header>
+      <p class="meta">Internship · Fraunhofer IPA, Stuttgart · 03/2026 – 08/2026</p>
+      <h3>Robot programming for force-controlled assembly and disassembly</h3>
+      <p class="lead">I worked in the group for robot programming for force-controlled (dis)assembly. My tasks covered software, hardware and process data.</p>
+    </header>
+
+    <h4>1 · Visual programming interface for pitasc</h4>
+    <figure class="wide">
+      <img src="assets/img/ipa-blockly-rviz.jpg" alt="Blockly interface next to an RViz simulation of the robot" loading="lazy">
+      <figcaption>Blockly interface (left) and the matching RViz robot simulation (right).</figcaption>
+    </figure>
+    <div class="cols">
+      <div>
+        <p><b>Background.</b> <a href="https://pitasc.github.io/">pitasc</a> is robot control software from Fraunhofer IPA for force-controlled assembly with collaborative and industrial robots. A task is built from skills, for example a linear move or a combined position and force control, and these skills, monitors and parameters are written in XML.</p>
+        <p><b>Problem.</b> Long, nested XML is slow to write, easy to break and hard to read, so new users need programming experience before they can build a single workflow.</p>
+        <p><b>What I built.</b> A drag-and-drop interface based on Google Blockly. A script generates blocks for all pitasc skills, monitors and parameters, and every block maps to the matching XML, so a visual workflow is exported as valid pitasc code.</p>
+        <p><b>Testing.</b> The workflows ran on a simulated robot in RViz before they were used on lab hardware.</p>
+        <p class="tags">JavaScript · Python · Google Blockly · pitasc · RViz</p>
+      </div>
+      <figure>
+        <img src="assets/img/ipa-blockly.jpg" alt="Blockly workspace with generated pitasc skill blocks" loading="lazy">
+        <figcaption>Generated skill blocks in the workspace.</figcaption>
+      </figure>
+    </div>
+
+    <h4>2 · Robot hardware and machined parts</h4>
+    <div class="grid3">
+      <figure>
+        <img src="assets/img/ipa-ur3-adapter.jpg" alt="UR3 robot standing on a black 3D-printed adapter on a welding table" loading="lazy">
+        <figcaption>The black adapter under the UR3 is my design.</figcaption>
+      </figure>
+      <figure>
+        <img class="fit" src="assets/img/ipa-connector-cad.jpg" alt="SolidWorks model of the adapter" loading="lazy">
+        <figcaption>SolidWorks model of the adapter.</figcaption>
+      </figure>
+      <figure>
+        <img class="fit" src="assets/img/ipa-connector-fem.jpg" alt="FEM stress result of the adapter" loading="lazy">
+        <figcaption>FEM check of the same part.</figcaption>
+      </figure>
+    </div>
+    <ul>
+      <li><b>UR3 base adapter:</b> connects the UR3 to a standard welding table. Modelled in SolidWorks to fit the robot base and the table grid, checked with FEM, then pocketed to cut mass and print time while keeping it stiff.</li>
+      <li><b>Flange tool holder:</b> a printed fixture on the UR3 tool flange that holds a pair of scissors or other tools for positioning tests. Short print cycles made design changes quick.</li>
+      <li><b>Aluminium adapters for a KUKA tool changer:</b> a round flange that connects the KUKA robot to the tool changer, and a plate that connects the gripper to the tool changer. I designed both, made the technical drawings and sent them to the workshop, where they were machined.</li>
+    </ul>
+    <div class="grid3">
+      <figure>
+        <img src="assets/img/ipa-tool-holder-front.jpg" alt="Printed tool holder with scissors on a pneumatic cylinder, mounted on the UR3" loading="lazy">
+        <figcaption>Tool holder on the UR3 flange.</figcaption>
+      </figure>
+      <figure>
+        <img src="assets/img/ipa-alu-plate.jpg" alt="Machined aluminium plate with pockets and holes" loading="lazy">
+        <figcaption>Plate between gripper and tool changer: my design and drawing, machined in the workshop.</figcaption>
+      </figure>
+      <figure>
+        <img src="assets/img/ipa-alu-flange.jpg" alt="Machined round aluminium flange" loading="lazy">
+        <figcaption>Flange between KUKA robot and tool changer, also my design.</figcaption>
+      </figure>
+    </div>
+
+    <h4>3 · pitasc tutorial setup</h4>
+    <div class="cols">
+      <div>
+        <p>A standard lab setup for new pitasc users and for experiments. I set up the cell around the UR3 with the CAD-modelled, 3D-printed parts and moved the robot with the teach pendant to check positions and reach. I was there while the trajectories were programmed, compared with the RViz model and documented.</p>
+        <p>I worked with Universal Robots and KUKA robots after the mandatory robot operation training.</p>
+        <p class="tags">SolidWorks · FEM · FDM printing · technical drawings · UR3 · KUKA</p>
+      </div>
+      <figure>
+        <img src="assets/img/ipa-tutorial-cell.jpg" alt="UR3 robot cell with 3D-printed workpieces on a perforated table" loading="lazy">
+        <figcaption>UR3 tutorial cell with printed workpieces.</figcaption>
+      </figure>
+    </div>
+
+    <h4>4 · Hardware setup and automation of a test system</h4>
+    <p>In another project I took on a large part of the hardware work: setting up and mounting the components of a test system and preparing it for the robot. Among other things, we designed a vacuum gripper and set it up on the system. Together with my supervisor I then automated the process with a KUKA robot and pitasc.</p>
+    <p class="note">This project is confidential, so I cannot describe the system or show photos.</p>
+
+    <h4>5 · Disassembly process data</h4>
+    <p>I took apart an industrial water pump by hand as a reference case for automated disassembly. Each step was recorded in DAVE, a Fraunhofer app that replaces paper reports: the order of steps, the tools, estimated forces and torques, and photos. This kind of data is later used to program force-controlled robots. I also took apart other components in the same way; these are confidential and not described here. In addition, I labelled images and prepared datasets for AI training.</p>
+
+    <p class="note">Shown with the approval of Fraunhofer IPA. Confidential work is only described in general terms. Reference letter available on request.</p>
+  </article>
+
+  <!-- EIT -->
+  <article class="project">
+    <header>
+      <p class="meta">Industrial project · THWS Faculty of Electrical Engineering · 10/2026 – 12/2026 · team of 4</p>
+      <h3>16-electrode multiplexer for electrical impedance tomography (EIT)</h3>
+      <p class="lead">EIT estimates the conductivity inside an object from impedance measurements between electrodes on its edge. We built a system that connects an AD5933 impedance converter to any pair of 16 electrodes in a saline test tank, from the first breadboard to a PCB design. The requirements changed several times at the start, and the first two to three weeks went into settling them, so the system itself was built in about four to five weeks. Supervisor: Prof. Dr. Mark Eberspächer.</p>
+    </header>
+    <div class="grid2">
+      <figure>
+        <img src="assets/img/eit-testbench.jpg" alt="Breadboard test bench with Arduino, I/O expander, multiplexers, AD5933 board and test tank" loading="lazy">
+        <figcaption>Breadboard test bench: Arduino Uno, MCP23017, level shifter, multiplexers, AD5933 board, tank.</figcaption>
+      </figure>
+      <figure>
+        <img src="assets/img/eit-tank.jpg" alt="3D-printed test tank with 16 electrodes and a test object" loading="lazy">
+        <figcaption>3D-printed tank with 16 electrodes.</figcaption>
+      </figure>
+    </div>
+    <div class="cols">
+      <div>
+        <p><b>Result.</b> All 120 electrode pairs are measured in about 30 s with a noise level of 0.27 %. Plastic and aluminium objects of a few centimetres were detected as less or more conductive and located correctly; a plastic object at electrode 5 was reconstructed at position 5.5.</p>
+        <p><b>My part.</b></p>
+        <ul>
+          <li>Wrote the PC control software (Python) and the Arduino firmware: wiring checks, calibration, automatic electrode-order detection, image reconstruction and export to EIDORS.</li>
+          <li>Built and debugged the breadboard test bench (I²C, I/O expander, level shifter, multiplexers) and joined the AD5933, multiplexers and Arduino into one system.</li>
+          <li>Designed the test tank in CAD, 3D-printed it and mounted the electrodes; ran the saline tests with metal and plastic objects.</li>
+          <li>Soldered the fine-pitch ICs onto breakout boards, by hand and with an Ersa IR/PL 550 rework station.</li>
+          <li>Chose components, prepared the parts list and reviewed the KiCad revisions of the PCB.</li>
+          <li>Set up the GitHub repository and was the contact person for the professors.</li>
+        </ul>
+        <p class="tags">Python · Arduino (C++) · AD5933 · ADG1606 · MCP23017 · I²C · EIDORS · MATLAB · KiCad (review)</p>
+      </div>
+      <figure>
+        <img src="assets/img/eit-reconstruction.jpg" alt="Difference image of the tank showing a less conductive object" loading="lazy">
+        <figcaption>Difference image: the blue area is a plastic object in the tank.</figcaption>
+      </figure>
+    </div>
+    <figure class="wide">
+      <img src="assets/img/eit-pcb-rev5b.jpg" alt="3D render of the Rev 5B PCB with four multiplexers" loading="lazy">
+      <figcaption>Rev 5B PCB with four ADG1606 multiplexers (layout led by a teammate; I reviewed it against the breadboard results).</figcaption>
+    </figure>
+    <div class="grid3">
+      <figure><img src="assets/img/eit-soldering.jpg" alt="Hand soldering a breakout board at the lab bench" loading="lazy"><figcaption>Hand soldering.</figcaption></figure>
+      <figure><img src="assets/img/eit-rework.jpg" alt="Ersa PL 550 placement unit with a 28-pin TSSOP breakout board" loading="lazy"><figcaption>Placing a 28-pin TSSOP with the Ersa PL 550.</figcaption></figure>
+      <figure><img src="assets/img/eit-rework-camera.jpg" alt="Camera view of the TSSOP pads during alignment" loading="lazy"><figcaption>Aligning the chip on the pads via the camera.</figcaption></figure>
+    </div>
+    <p class="note">After the project, my supervisor offered me a position as a student research assistant (HiWi). Reference letter available on request.<br>
+    Code, PCB files and documentation: <a href="https://github.com/DevranC/industrial-project-multiplexer">github.com/DevranC/industrial-project-multiplexer</a></p>
+  </article>
+
+  <!-- c-factory -->
+  <article class="project">
+    <header>
+      <p class="meta">Project work · c-factory prototyping lab, THWS Faculty of Mechanical Engineering · 2025</p>
+      <h3>Inspection cell, robot gripper and feeding mechanism</h3>
+      <p class="lead">The c-factory cell became the topic of a fellow student's thesis. I helped get the project started with the prototypes below: the ideas and designs shown here are my own work, and the student then continued the project. To keep the cost of the first version low, I took parts out of an old printer and reused most of them in the build.</p>
+    </header>
+
+    <h4>Six-sided quality inspection cell</h4>
+    <div class="cols">
+      <div>
+        <p>The cell inspects an orange chassis part from all six sides. A robot picks the part from a conveyor and places it on a fixture turned by a stepper motor in 90° steps, so the camera sees the four side faces. A second station takes the top and bottom. The images are compared with templates and the robot sorts the part into OK, NG or rework.</p>
+        <ul>
+          <li>I designed and 3D-printed the fixtures and assembled and tested the prototypes.</li>
+          <li>A 28BYJ-48 stepper was too slow, so I added a gear stage of about 4:1. It was still too slow, so I redesigned the mounts for a NEMA stepper.</li>
+          <li>Some parts looked right in CAD and failed on the bench. Since then I plan clearances, assembly order and tolerances from the start.</li>
+          <li>I documented wiring, parts and revisions so the cell can be rebuilt.</li>
+        </ul>
+      </div>
+      <figure>
+        <img src="assets/img/tmp-cf-qc.jpg" alt="Photos of the inspection cell prototypes" loading="lazy">
+        <figcaption>Fixtures, stepper drive and wiring of the inspection cell.</figcaption>
+      </figure>
+    </div>
+
+    <h4>Robot gripper</h4>
+    <div class="cols">
+      <div>
+        <p>I printed and assembled a gripper for the cell, connected its control to Arduino / Raspberry Pi and tested it with the orange parts.</p>
+      </div>
+      <figure>
+        <img src="assets/img/tmp-cf-gripper.jpg" alt="3D-printed gripper holding an orange part" loading="lazy">
+      </figure>
+    </div>
+
+    <h4>Feeding mechanism without electronics</h4>
+    <div class="cols">
+      <div>
+        <p>A motor or other actuators could have done this job. I set two goals instead: the robot should lose as little time as possible, and the mechanism should need no electronics at all. That called for a different design, driven only by the robot's normal pick move.</p>
+        <p>When the arm pulls and lifts an aluminium part out, the white spring-loaded slider in front moves forward and springs back to its start position. This lets the next part slide down from the stock on the left into the pick position. There is no motor, sensor or controller to wire or program. I also made the jigs, 2D drawings and parts lists.</p>
+        <figure>
+          <img src="assets/img/tmp-cf-feeding.jpg" alt="Sequence of photos of the printed feeding mechanism" loading="lazy">
+        </figure>
+      </div>
+      <figure class="video">
+          <div class="embed"><iframe src="https://player.vimeo.com/video/1140214285?dnt=1&amp;title=0&amp;byline=0&amp;portrait=0" title="Feeding mechanism in operation" loading="lazy" allow="fullscreen; picture-in-picture" allowfullscreen></iframe></div>
+          <figcaption>The feeding mechanism in operation.</figcaption>
+        </figure>
+    </div>
+
+    <p class="tags">PTC Creo · FDM printing · Arduino · Raspberry Pi · stepper motors · reused printer parts</p>
+  </article>
+
+  <!-- Lab -->
+  <article class="project">
+    <header>
+      <p class="meta">Course lab · Automation and Robotics Lab, THWS</p>
+      <h3>PLC wiring and KUKA robot programming</h3>
+    </header>
+    <div class="grid2">
+      <figure>
+        <img src="assets/img/lab-plc-tia.jpg" alt="Siemens S7-1500 PLC wired to contactors and push buttons, TIA Portal on the screen" loading="lazy">
+        <figcaption>Siemens S7-1500 with contactors and push buttons; the logic in TIA Portal.</figcaption>
+      </figure>
+      <figure>
+        <img src="assets/img/lab-plc-wiring.jpg" alt="Wiring of contactors, push buttons and a lift training panel" loading="lazy">
+        <figcaption>Wiring the contactors and a lift training panel.</figcaption>
+      </figure>
+    </div>
+    <div class="cols">
+      <div>
+        <p><b>PLC.</b> I wired contactors, push buttons and training panels to a Siemens S7-1500 and programmed the control logic in TIA Portal as a function block diagram.</p>
+        <p><b>Robot.</b> In the same course we programmed a KUKA robot with a gripper on the lab table.</p>
+        <p class="tags">Siemens S7-1500 · TIA Portal · FBD · KUKA</p>
+      </div>
+      <figure>
+        <img src="assets/img/lab-kuka.jpg" alt="KUKA robot with a gripper on an aluminium profile table" loading="lazy">
+        <figcaption>KUKA robot with gripper in the lab.</figcaption>
+      </figure>
+    </div>
+  </article>
+</section>
+
+<!-- ============ DESIGN ============ -->
+<section id="design" class="wrap">
+  <h2 class="section">Machine design</h2>
+  <p class="sub">Designs I made for fellow students’ projects. They described what the machine should do; I did the complete design in PTC Creo: parts, assembly, 2D drawings and renders. The concepts are theirs, the design work is mine.</p>
+
+  <article class="design">
+    <div class="grid2">
+      <figure><img src="assets/img/tmp-garlic-enclosure.jpg" alt="Render of the garlic processing line in its sheet-metal enclosure with HMI panel" loading="lazy"></figure>
+      <figure><img src="assets/img/tmp-garlic-frame.jpg" alt="Render of the garlic line frame with hoppers and conveyors" loading="lazy"></figure>
+    </div>
+    <h3>Automated garlic processing line</h3>
+    <p>A twin-line machine: two bulk hoppers on a welded stainless frame, inclined feeding conveyors with adjustable tensioning, a laser cutting station with its bracket and knife assembly, transfer chutes that merge both lines onto one outfeed belt, and a sheet-metal enclosure with an HMI panel. Parametric parts, full assembly, dimensioned 2D drawings and renders.</p>
+  </article>
+
+  <article class="design">
+    <div class="grid2">
+      <figure><img src="assets/img/tmp-olive.jpg" alt="Cutaway render of the olive and garlic stuffing machine" loading="lazy"></figure>
+      <figure><img src="assets/img/tmp-olive-detail.jpg" alt="Detail render of the vibratory hoppers, dosing chutes and rotary plate" loading="lazy"></figure>
+    </div>
+    <h3>Automated olive and garlic stuffing machine</h3>
+    <p>A machine that pits, stuffs and discharges olives on a rotary indexing table: a 12-nest rotary plate with its drive base, twin vibratory hoppers feeding the garlic dosing chutes, a filling head, a discharge conveyor with an optical detection point, and a sheet-metal safety enclosure with an operator panel. Parametric parts, full assembly, 2D manufacturing drawings and renders.</p>
+  </article>
+
+  <article class="design">
+    <div class="grid2">
+      <figure><img src="assets/img/tmp-furnace.jpg" alt="Render of the furnace lid mechanism in open position" loading="lazy"></figure>
+      <figure><img src="assets/img/tmp-furnace-exploded.jpg" alt="Exploded view of the furnace lid assembly" loading="lazy"></figure>
+    </div>
+    <h3>Industrial furnace lid mechanism</h3>
+    <p>A lid and lifting mechanism for a melting furnace: a multi-layer insulated lid, a gas-spring hinge linkage balanced over the full opening arc, a lifting yoke and a welded support frame. Constrained assembly with exploded view, 2D manufacturing drawings and renders.</p>
+  </article>
+
+  <h3 class="minor">Drawings for student projects</h3>
+  <p class="sub">Same arrangement: the students told me what they needed, and I made the complete Creo model and drawings (assemblies, dimensioned 2D drawings with views and sections, parts lists). The title blocks carry their names because the drawings belong to their projects. What these show is the modelling and drawing work.</p>
+  <div class="cards two">
+    <article class="card">
+      <figure><img src="assets/img/tmp-chain-render.jpg" alt="Render of the chain-making mechanism" loading="lazy"></figure>
+      <figure><img src="assets/img/tmp-chain-drawing.jpg" alt="2D drawing of the chain-making mechanism" loading="lazy"></figure>
+      <h3>Chain-making mechanism (2025)</h3>
+      <p>Assembly in Creo, 2D drawings, a simple parts list and renders.</p>
+    </article>
+    <article class="card">
+      <figure><img src="assets/img/tmp-ramp-render.jpg" alt="Render of the paper airplane launch ramp" loading="lazy"></figure>
+      <figure><img src="assets/img/tmp-ramp-drawing.jpg" alt="2D drawing of the launch ramp" loading="lazy"></figure>
+      <h3>Paper airplane launch ramp (2025)</h3>
+      <p>Assembly in Creo, 2D drawings and a parts list.</p>
+    </article>
+  </div>
+</section>
+
+<!-- ============ EARLIER ============ -->
+<section id="earlier" class="wrap">
+  <h2 class="section">Earlier projects</h2>
+  <div class="cards two">
+    <article class="card">
+      <div class="pair"><figure><img src="assets/img/tmp-vtol.jpg" alt="Foam and fibreglass VTOL airframe with printed duct" loading="lazy"></figure><figure><img src="assets/img/tmp-vtol-parts.jpg" alt="Electronics laid out for the VTOL: Raspberry Pi, Arduino, motors, flight controller, battery, servos" loading="lazy"></figure></div>
+      <h3>RC vertical take-off plane (2021)</h3>
+      <p>A light VTOL airframe from a foam core with fibreglass skins. Ducts and mounts were designed in SolidWorks and 3D-printed; I sized the ducts with simple flow simulations first, and early bench tests followed the expected thrust trend. Planned electronics: a Raspberry Pi for mode handling and telemetry and an Arduino for the ESCs. I learned how thrust-to-weight ratio, duct design, ESC cooling and vibration affect a hovering aircraft. The second photo shows the parts I selected: Raspberry Pi, Arduino, brushless motors, flight controller, LiPo battery and servos.</p>
+    </article>
+    <article class="card">
+      <div class="pair"><figure><img src="assets/img/tmp-prints.jpg" alt="Collage of 3D-printed figures and models" loading="lazy"></figure><figure><img src="assets/img/ipa-openday-prints.jpg" alt="Printed robot and crocodile figures for the open day" loading="lazy"></figure></div>
+      <h3>3D printing (since 2020)</h3>
+      <p>Figures and models I printed from start to finish: slicing in Cura, printer setup, calibration and bed levelling, then support removal, sanding and painting. This is where I learned how material, layer height, temperature, flow and retraction affect a print. More recently I printed the giveaway figures for a Fraunhofer IPA open-day demo, where children guide a robot running pitasc to the right position and press a button to get a toy.</p>
+    </article>
+    <article class="card">
+      <div class="pair"><figure><img src="assets/img/tmp-watch.jpg" alt="Watch-style prototype with charging board and Li-ion battery" loading="lazy"></figure><figure><img src="assets/img/tmp-watch-inside.jpg" alt="Open housing with charging board, Li-ion cell and wiring" loading="lazy"></figure></div>
+      <h3>Watch-style high-voltage pulse prototype (2022)</h3>
+      <p>An educational prototype: a high-voltage pulse module, a Li-ion battery and its charging board packed into a 3D-printed watch-style housing. It showed me what changes when voltage goes up (clearance, insulation, heat) and how to integrate a battery with protection and charging. The second photo shows the inside: charging board, Li-ion cell and wiring.</p>
+    </article>
+  </div>
+</section>
+
+<!-- ============ TEACHING / SKILLS ============ -->
+<section class="wrap split">
+  <div>
+    <h2 class="section">Teaching</h2>
+    <p><b>Student tutor, 3D-CAD (PTC Creo)</b>, THWS Faculty of Mechanical Engineering, since 11/2023. I support the lecturers in lectures and exercises and help students with modelling problems.</p>
+  </div>
+  <div>
+    <h2 class="section">Tools</h2>
+    <p><b>CAD and prototyping:</b> SolidWorks (incl. FEM), PTC Creo, CATIA V5, technical drawings, FDM printing (Bambu Studio, Cura)<br>
+    <b>Programming:</b> Python, JavaScript, C/C++ (Arduino), MATLAB/Simulink, Node-RED<br>
+    <b>Robotics and automation:</b> UR3, KUKA, pitasc, RViz, ROS (basic), Google Blockly, Siemens S7-1500 / TIA Portal, GRAFCET<br>
+    <b>Electronics:</b> Arduino, Raspberry Pi, I²C, KiCad (PCB review), breadboard prototyping, soldering incl. SMD rework<br>
+    <b>Measurement and data:</b> oscilloscope, multimeter, impedance measurement (AD5933), calibration, EIDORS, image labelling for AI datasets<br>
+    <b>Other:</b> Linux, Git/GitHub, AI-assisted software development, Microsoft Office</p>
+    <p>At the moment I am also learning to build small applications with AI tools.</p>
+
+  </div>
+</section>
+
+<section id="contact" class="wrap contact">
+  <h2 class="section">Contact</h2>
+  <p>Email: <a href="mailto:devrancinarr@icloud.com">devrancinarr@icloud.com</a> · Schweinfurt, Germany · open to relocation</p>
+</section>
+
+</main>
+
+<footer class="wrap foot">
+  <p>Devran Cinar · last updated 12/2026</p>
+</footer>
+
+</body>
+</html>
